@@ -220,9 +220,9 @@ function tryPatchBabele(babele) {
     dialog.render(true);
   };
 
-  babele.init = async () => {
+  babele.init = async (...args) => {
     if (!isOnDemandMode()) {
-      return state.original.init?.();
+      return state.original.init?.(...args);
     }
     if (babele.initialized) return;
 
